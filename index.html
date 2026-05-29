@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>'t Pannekoekhuis Westendorp — De lekkerste pannenkoeken van de Achterhoek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;1,300&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --amber: #C97D1A;
+      --amber-light: #E8A832;
+      --brown: #5C3A1E;
+      --brown-dark: #3A2010;
+      --cream: #FFF6E8;
+      --warm-white: #FFFCF5;
+      --green: #3A5228;
+      --text-dark: #2A1808;
+      --text-mid: #5A3A20;
+    }
+
+    body { font-family: 'Open Sans', sans-serif; background: var(--warm-white); color: var(--text-dark); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(58, 32, 16, 0.95); backdrop-filter: blur(6px);
+      padding: 0 5%; height: 66px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Merriweather', serif; font-size: 1.1rem; color: var(--amber-light);
+      line-height: 1.2;
+    }
+    .nav-logo span { font-style: italic; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: rgba(255,246,232,0.85); font-size: 0.82rem; text-decoration: none;
+      letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amber-light); }
+    .nav-cta {
+      background: var(--amber); color: white;
+      padding: 0.5rem 1.4rem; border-radius: 3px; text-decoration: none;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--amber-light); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(170deg, var(--brown-dark) 0%, var(--brown) 50%, #7A4A28 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 7rem 5% 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: '🥞';
+      position: absolute; right: 8%; bottom: 10%;
+      font-size: 12rem; opacity: 0.07; transform: rotate(-15deg);
+    }
+    .hero-since {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      background: rgba(201,125,26,0.25); border: 1px solid rgba(232,168,50,0.4);
+      padding: 0.4rem 1.4rem; border-radius: 50px; margin-bottom: 1.5rem;
+      color: var(--amber-light); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em;
+    }
+    .hero h1 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      color: var(--cream); line-height: 1.15; margin-bottom: 1rem;
+    }
+    .hero h1 em { color: var(--amber-light); font-style: italic; }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(255,246,232,0.75);
+      max-width: 520px; line-height: 1.8; margin-bottom: 2.5rem;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-amber {
+      background: var(--amber); color: white;
+      padding: 0.9rem 2.4rem; text-decoration: none; font-weight: 700;
+      font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase;
+      border-radius: 3px; transition: background 0.2s;
+    }
+    .btn-amber:hover { background: var(--amber-light); }
+    .btn-ghost {
+      border: 2px solid rgba(255,246,232,0.4); color: var(--cream);
+      padding: 0.9rem 2.4rem; text-decoration: none; font-weight: 700;
+      font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase;
+      border-radius: 3px; transition: border-color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--cream); }
+
+    /* STRIP */
+    .strip {
+      background: var(--amber); padding: 1.2rem 5%;
+      display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+    }
+    .strip-item {
+      color: white; font-size: 0.85rem; font-weight: 700;
+      display: flex; align-items: center; gap: 0.5rem; letter-spacing: 0.05em;
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 6rem 5%; max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .about-img {
+      background: linear-gradient(145deg, var(--amber) 0%, #E8A832 100%);
+      border-radius: 6px; min-height: 420px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8rem; position: relative;
+    }
+    .about-badge {
+      position: absolute; top: -20px; right: -20px;
+      background: var(--brown-dark); color: var(--amber-light);
+      width: 100px; height: 100px; border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+    .about-badge strong { font-size: 1.6rem; font-family: 'Merriweather', serif; }
+    .about-badge span { font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+    .about-content .tag {
+      display: inline-block; color: var(--amber); font-size: 0.72rem;
+      font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.8rem;
+    }
+    .about-content h2 {
+      font-family: 'Merriweather', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--brown-dark); line-height: 1.25; margin-bottom: 1.2rem;
+    }
+    .about-content p { color: var(--text-mid); line-height: 1.9; margin-bottom: 1rem; font-size: 0.95rem; }
+    .about-list { list-style: none; margin-top: 1.2rem; }
+    .about-list li {
+      padding: 0.4rem 0; color: var(--text-mid); font-size: 0.9rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .about-list li::before { content: '✓'; color: var(--amber); font-weight: 700; }
+
+    /* PANNENKOEKEN */
+    .pannen {
+      background: var(--cream); padding: 6rem 5%;
+    }
+    .section-head { text-align: center; margin-bottom: 3rem; }
+    .section-head .tag {
+      display: inline-block; color: var(--amber); font-size: 0.72rem;
+      font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.8rem;
+    }
+    .section-head h2 {
+      font-family: 'Merriweather', serif; font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--brown-dark);
+    }
+    .pannen-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .pannen-card {
+      background: white; border-radius: 6px; padding: 1.8rem;
+      box-shadow: 0 2px 10px rgba(92,58,30,0.1);
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .pannen-card:hover { border-bottom-color: var(--amber); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(92,58,30,0.15); }
+    .pannen-card .emoji { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .pannen-card h3 { font-family: 'Merriweather', serif; color: var(--brown); margin-bottom: 0.4rem; font-size: 1.05rem; }
+    .pannen-card p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; }
+    .pannen-card .prijs { color: var(--amber); font-weight: 700; margin-top: 0.8rem; }
+
+    /* MAAND */
+    .maand {
+      background: var(--brown-dark); padding: 4rem 5%;
+      text-align: center;
+    }
+    .maand .label {
+      display: inline-block; background: var(--amber); color: white;
+      padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .maand h2 { font-family: 'Merriweather', serif; color: var(--cream); font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0.6rem; }
+    .maand p { color: rgba(255,246,232,0.75); max-width: 500px; margin: 0 auto 1.5rem; line-height: 1.8; }
+    .maand .price-badge {
+      display: inline-flex; align-items: center; gap: 1rem;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(232,168,50,0.3);
+      padding: 0.8rem 2rem; border-radius: 4px;
+    }
+    .maand .old-price { color: rgba(255,246,232,0.4); text-decoration: line-through; font-size: 1rem; }
+    .maand .new-price { color: var(--amber-light); font-size: 1.6rem; font-family: 'Merriweather', serif; font-weight: 700; }
+    .maand .discount { background: var(--amber); color: white; padding: 0.2rem 0.6rem; border-radius: 2px; font-size: 0.8rem; font-weight: 700; }
+
+    /* FACIL */
+    .facil {
+      padding: 5rem 5%; background: white;
+    }
+    .facil-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem; max-width: 1000px; margin: 0 auto; text-align: center;
+    }
+    .facil-item { padding: 2rem 1rem; }
+    .facil-item .icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .facil-item h4 { font-family: 'Merriweather', serif; color: var(--brown); margin-bottom: 0.4rem; }
+    .facil-item p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.6; }
+
+    /* CONTACT */
+    .contact {
+      background: var(--brown); padding: 5rem 5%;
+    }
+    .contact .section-head .tag { color: var(--amber-light); }
+    .contact .section-head h2 { color: var(--cream); }
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem; max-width: 900px; margin: 0 auto; text-align: center;
+    }
+    .contact-block { padding: 1.8rem; }
+    .contact-block h4 { color: var(--amber-light); font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .contact-block p { color: rgba(255,246,232,0.82); line-height: 1.8; }
+    .contact-block a { color: var(--amber-light); text-decoration: none; }
+
+    /* FOOTER */
+    footer {
+      background: var(--brown-dark); padding: 1.8rem 5%;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    footer .fl { font-family: 'Merriweather', serif; color: var(--amber-light); font-size: 0.95rem; font-style: italic; }
+    footer p { color: rgba(255,246,232,0.35); font-size: 0.78rem; }
+
+    @media (max-width: 768px) {
+      .about { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-img { min-height: 250px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">'t Pannekoekhuis<br><span>Westendorp</span></div>
+  <div class="nav-links">
+    <a href="#pannenkoeken">Menu</a>
+    <a href="#over">Over ons</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="tel:0315298160" class="nav-cta">Reserveer</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-since">⭐ Al meer dan 32 jaar — de Achterhoek's beste</div>
+  <h1>De lekkerste<br><em>pannenkoeken</em><br>van de Achterhoek</h1>
+  <p class="hero-sub">Dikke, dampende pannenkoeken gebakken door echte vaklui — in een gezellige Oudhollandse sfeer. Voor het hele gezin, iedere week opnieuw.</p>
+  <div class="hero-ctas">
+    <a href="#pannenkoeken" class="btn-amber">Bekijk de kaart</a>
+    <a href="#over" class="btn-ghost">Ons verhaal</a>
+  </div>
+</section>
+
+<div class="strip">
+  <span class="strip-item">🥞 20 bakpannen tegelijk</span>
+  <span class="strip-item">👨‍👩‍👧‍👦 Ruimte voor 180 gasten</span>
+  <span class="strip-item">🌳 Groot terras</span>
+  <span class="strip-item">🧒 Kids speelhoek</span>
+</div>
+
+<section id="over" style="background: var(--warm-white); padding: 6rem 5%;">
+  <div class="about">
+    <div class="about-img">
+      🥞
+      <div class="about-badge">
+        <strong>32+</strong>
+        <span>jaar open</span>
+      </div>
+    </div>
+    <div class="about-content">
+      <span class="tag">Ons Verhaal</span>
+      <h2>Bakken met hart — al meer dan drie decennia</h2>
+      <p>In 1992 begon 't Pannekoekhuis Westendorp met een eenvoudig idee: de allerlekkerste pannenkoeken van de streek bakken, voor iedereen die langskomt. Meer dan 32 jaar later doen we dat nog steeds — elke dag opnieuw.</p>
+      <p>Met twintig bakpannen en een team van ervaren pannenkoekenmakers serveren we dag in dag uit dampende pannenkoeken in de Achterhoekse sfeer. Verse ingrediënten, eerlijk eten, geen fratsen.</p>
+      <ul class="about-list">
+        <li>Ruimte voor 180 gasten indoor + 60 op het terras</li>
+        <li>Privéruimte 'De Beste Kamer' voor groepen</li>
+        <li>Speelparadijs voor kinderen tot 9 jaar</li>
+        <li>Airconditioning — ook aangenaam op warme dagen</li>
+        <li>Geopend woensdag t/m zondag</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pannenkoeken" class="pannen">
+  <div class="section-head">
+    <span class="tag">De Kaart</span>
+    <h2>Voor elk humeur een pannenkoek</h2>
+  </div>
+  <div class="pannen-grid">
+    <div class="pannen-card">
+      <div class="emoji">🍎</div>
+      <h3>Appel & Stroop</h3>
+      <p>De klassieker — verse appel met goudgele stroop en een snufje kaneel. Simpel en perfect.</p>
+      <div class="prijs">€9,25</div>
+    </div>
+    <div class="pannen-card">
+      <div class="emoji">🥓</div>
+      <h3>Spek & Kaas</h3>
+      <p>Hartig, krokant spek met gesmolten kaas — een pannenkoek om U tegen te zeggen.</p>
+      <div class="prijs">€10,50</div>
+    </div>
+    <div class="pannen-card">
+      <div class="emoji">🏄</div>
+      <h3>The Surfers ★</h3>
+      <p>Pannenkoek van de maand — ham, kaas en ananas. Nu 25% korting!</p>
+      <div class="prijs"><del style="opacity:0.5">€14,00</del> €10,50</div>
+    </div>
+    <div class="pannen-card">
+      <div class="emoji">🫐</div>
+      <h3>Bosvruchten</h3>
+      <p>Zoet gemarineerde bosvruchten met slagroom — een dessertpannenkoek op zijn best.</p>
+      <div class="prijs">€10,75</div>
+    </div>
+    <div class="pannen-card">
+      <div class="emoji">🧅</div>
+      <h3>Groente & Geitenkaas</h3>
+      <p>Seizoensgroenten, verse geitenkaas en pijnboompitten — de vegetarische favoriet.</p>
+      <div class="prijs">€11,25</div>
+    </div>
+    <div class="pannen-card">
+      <div class="emoji">🍫</div>
+      <h3>Chocolade & Nootjes</h3>
+      <p>Vloeibare chocolade, gemengde noten en een bolletje ijs — kindvriendelijk en heerlijk.</p>
+      <div class="prijs">€10,25</div>
+    </div>
+  </div>
+</section>
+
+<section class="maand">
+  <div class="label">Pannenkoek van de Maand · Mei 2026</div>
+  <h2>"The Surfers" — Ham, Kaas & Ananas</h2>
+  <p>Laat je verrassen door de frisse combinatie van hartig spek, gesmolten kaas en zoete ananas. Elke maand een nieuwe favoriet.</p>
+  <div class="price-badge">
+    <span class="old-price">€14,00</span>
+    <span class="new-price">€10,50</span>
+    <span class="discount">−25%</span>
+  </div>
+</section>
+
+<section class="facil">
+  <div class="section-head" style="margin-bottom: 3rem;">
+    <span class="tag">Faciliteiten</span>
+    <h2 style="font-family: 'Merriweather', serif; color: var(--brown-dark); font-size: clamp(1.8rem,3.5vw,2.4rem);">Fijn voor groot en klein</h2>
+  </div>
+  <div class="facil-grid">
+    <div class="facil-item">
+      <div class="icon">🧒</div>
+      <h4>Speelpodium</h4>
+      <p>Een volledig ingericht speelparadijs voor kinderen t/m 9 jaar — inclusief klimbak en speelhuisje.</p>
+    </div>
+    <div class="facil-item">
+      <div class="icon">🌳</div>
+      <h4>Ruim Terras</h4>
+      <p>60 terrasplaatsen — zon én schaduw, met parasols en een grote boom voor heerlijk zomergevoel.</p>
+    </div>
+    <div class="facil-item">
+      <div class="icon">🎂</div>
+      <h4>Kinderfeestjes</h4>
+      <p>Complete verjaardagspakketten vanaf €12,50 p.p. — met versiering en knutselactiviteiten.</p>
+    </div>
+    <div class="facil-item">
+      <div class="icon">🏠</div>
+      <h4>De Beste Kamer</h4>
+      <p>Privéruimte voor besloten groepen — ideaal voor verjaardagen, uitjes en familiedinertjes.</p>
+    </div>
+    <div class="facil-item">
+      <div class="icon">❄️</div>
+      <h4>Airconditioning</h4>
+      <p>Aangenaam koel in de zomer — ongeacht het weer altijd een fijne plek om te eten.</p>
+    </div>
+    <div class="facil-item">
+      <div class="icon">🅿️</div>
+      <h4>Gratis Parkeren</h4>
+      <p>Voldoende parkeerplaatsen direct voor de deur — geen gedoe, gewoon uitstappen en genieten.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="section-head">
+    <span class="tag">Bezoek ons</span>
+    <h2>Kom langs — wij staan voor je klaar</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-block">
+      <h4>📍 Adres</h4>
+      <p>Doetinchemseweg 175<br>7076 LJ Westendorp<br>Achterhoek · Gelderland</p>
+    </div>
+    <div class="contact-block">
+      <h4>📞 Reserveren</h4>
+      <p><a href="tel:0315298160">(0315) 29 81 60</a></p>
+      <p style="font-size:0.82rem; opacity:0.6; margin-top:0.4rem;">Reserveer tot 18:30</p>
+    </div>
+    <div class="contact-block">
+      <h4>✉️ E-mail</h4>
+      <p><a href="mailto:info@pan-west.nl">info@pan-west.nl</a></p>
+    </div>
+    <div class="contact-block">
+      <h4>🕐 Openingstijden</h4>
+      <p>Woensdag t/m Zondag<br>12:00 – 20:00</p>
+      <p style="font-size:0.82rem; opacity:0.6; margin-top:0.4rem;">Keuken sluit om 19:30</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="fl">'t Pannekoekhuis Westendorp</span>
+  <p>Doetinchemseweg 175 · Westendorp · (0315) 29 81 60</p>
+  <p style="color:rgba(232,168,50,0.3); font-size:0.7rem;">Conceptsite door BrightSite.nl</p>
+</footer>
+
+</body>
+</html>
